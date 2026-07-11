@@ -1,0 +1,10 @@
+#!/private/tmp/claude-501/-Users-hibinmaheendran-development/0d060627-c6d7-4c44-91e0-432d71358e6b/scratchpad/bandit-refile/.venv/bin/python3
+# PBR Generated from 'console_scripts'
+
+import sys
+
+from bandit.cli.config_generator import main
+
+
+if __name__ == "__main__":
+    sys.exit(main())

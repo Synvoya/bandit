@@ -501,6 +501,14 @@ class FunctionalTests(testtools.TestCase):
         }
         self.check_example("django_sql_injection_raw.py", expect)
 
+    def test_django_sql_injection_raw_no_crash(self):
+        """Test RawSQL(**kwargs) does not crash the B611 plugin."""
+        # With debug enabled, an uncaught plugin exception causes the whole
+        # file to be skipped. A clean scan skips nothing.
+        self.b_mgr.debug = True
+        self.run_example("django_sql_injection_raw.py")
+        self.assertEqual([], self.b_mgr.skipped)
+
     def test_yaml(self):
         """Test for `yaml.load`."""
         expect = {
