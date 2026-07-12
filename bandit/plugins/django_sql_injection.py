@@ -142,7 +142,9 @@ def django_rawsql_used(context):
                 sql = context.node.args[0]
             else:
                 kwargs = keywords2dict(context.node.keywords)
-                sql = kwargs["sql"]
+                sql = kwargs.get("sql")
+                if sql is None:
+                    return
 
             if not (
                 isinstance(sql, ast.Constant) and isinstance(sql.value, str)
